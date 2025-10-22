@@ -1,9 +1,11 @@
 {{ define "Description" -}}
+{{- if .Required }}**{{ end -}}
 {{- if .ReferencedID -}}
 [{{ .Description }}](#{{ .ReferencedID }})
 {{- else -}}
 {{ .Description }}
 {{- end -}}
+{{- if .Required }}**{{ end -}}
 {{- end }}
 
 {{ define "Default" -}}
@@ -28,10 +30,10 @@
 
 Referenced by Schema ID: <a href="#{{ .ReferencedByID }}">{{ .ReferencedByID }}</a>
 
-| Key | Type | Description | Default | Required | Examples |
-|-----|------|-------------|---------|----------|----------|
+| Key | Type | Description | Default | Examples |
+|-----|------|-------------|---------|----------|
 {{- range .Entries }}
-| `{{ .Key }}` | `{{ .Type }}` | {{ template "Description" . }} | {{ template "Default" . }} | `{{ .Required }}` | {{ template "Examples" . }} |
+| `{{ .Key }}` | `{{ .Type }}` | {{ template "Description" . }} | {{ template "Default" . }} | {{ template "Examples" . }} |
 {{- end }}
 {{end}}
 

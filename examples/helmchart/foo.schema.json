@@ -21,6 +21,7 @@
             "type": "object",
             "properties": {
                 "replicas": {
+                    "description": "Number of replicas.",
                     "type": "integer",
                     "minimum": 1,
                     "default": 1
