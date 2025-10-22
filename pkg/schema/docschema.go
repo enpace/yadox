@@ -49,12 +49,6 @@ func NewDocSchema(schema *Schema, depth int) *DocSchema {
 }
 
 func (ds *DocSchema) Generate() error {
-	// for key, prop := range ds.Schema.Schema.Properties {
-	// 	_, err := ds.processProperty(key, &prop, "")
-	// 	if err != nil {
-	// 		return err
-	// 	}
-	// }
 	title := "unknown"
 	if ds.Schema.Schema.Title != nil {
 		title = *ds.Schema.Schema.Title
@@ -209,42 +203,43 @@ func (ds *DocSchema) processProperty(
 	hasProperties := false
 	objectType := "unknown"
 	if schema.TypeObject != nil {
+		properties := schema.TypeObject.Properties
 		if len(schema.TypeObject.Properties) > 0 {
 			hasProperties = true
 		}
 		if schema.TypeObject.Type != nil && schema.TypeObject.Type.SimpleTypes != nil {
 			objectType = fmt.Sprintf("%s", *schema.TypeObject.Type.SimpleTypes)
 		}
-	}
-	if objectType == "array" {
-		key = fmt.Sprintf("%s[]", key)
-	}
-	path := parentPath + "." + key
-	if parentPath == "" {
-		path = key
-	}
-	if strings.Count(path, ".")+1 >= ds.Depth && hasProperties {
-		newRootEntry, err := ds.ResetSchema(path, schema, rootEntry)
-		if err != nil {
-			return err
+		path := parentPath + "." + key
+		if parentPath == "" {
+			path = key
 		}
-		rootEntry = newRootEntry
-		path = ""
-	}
-	if schema.TypeObject != nil {
-		propertiesFound := false
-		if schema.TypeObject.Type != nil {
-			properties := schema.TypeObject.Properties
-			if objectType == "array" && schema.TypeObject.Items != nil {
+		if objectType == "array" {
+			path = fmt.Sprintf("%s[]", path)
+			if schema.TypeObject.Items != nil {
 				items := schema.TypeObject.Items
 				fmt.Printf("Processing array items for path: %s, items: %v\n", path, items)
 				if items.SchemaOrBool != nil && items.SchemaOrBool.TypeObject != nil {
 					properties = schema.TypeObject.Items.SchemaOrBool.TypeObject.Properties
 					if len(properties) > 0 {
 						fmt.Printf("Found array item properties for path: %s, properties: %v\n", path, properties)
+						hasProperties = true
 					}
 				}
 			}
+		}
+
+		if strings.Count(path, ".")+1 >= ds.Depth && hasProperties {
+			newRootEntry, err := ds.ResetSchema(path, schema, rootEntry)
+			if err != nil {
+				return err
+			}
+			rootEntry = newRootEntry
+			path = ""
+		}
+
+		propertiesFound := false
+		if schema.TypeObject.Type != nil {
 			for key, prop := range properties {
 				propertiesFound = true
 				err := ds.processProperty(key, &prop, path, schema, rootEntry)

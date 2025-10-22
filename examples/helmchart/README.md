@@ -16,9 +16,7 @@ Referenced by Schema ID: <a href="#"></a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
-| `alerting.receivers[].name` | `string` | Receiver name |  |  |  |
-| `alerting.receivers[].webhook_configs[].send_resolved` | `boolean` | Send resolved notifications |  |  |  |
-| `alerting.receivers[].webhook_configs[].url` | `string` | Webhook URL |  |  |  |
+| `alerting.receivers[]` | `object` | [Alert receivers](#c5886cd4d1a770ae982d23dd96b17821e133011cd1e9eeab72bd50773987c1f9) |  |  |  |
 | `alerting.route` | `object` | [alerting.route](#7e23563bda966e1a64beb0aefc307dee43538b8c60cab9a6e136029579407e3b) |  |  |  |
 | `caCertificates.configMapEnabled` | `boolean` | Enable CA certs ConfigMap creation |  |  |  |
 | `caCertificates.configMapName` | `string` | Name of existing CA certs ConfigMap |  |  |  |
@@ -84,7 +82,21 @@ Referenced by Schema ID: <a href="#"></a>
 
 
 
-## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.startupProbe
+## <a name="examples/helmchart/foo.schema.json"></a>Example Schema
+
+Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `enabled` | `boolean` | Flag to enable or disable the item. | `true` |  |  |
+| `name` | `string` | **The name of the item.** |  |  |  |
+| `settings.replicas` | `integer` | **Number of replicas.** | `1` |  |  |
+| `test-value` | `string` | A test string value. | `foo` |  | **Any Of:**<ul><li>foo</li><li>bar</li><li>baz</li></ul> |
+| `version` | `string` | **Version identifier.** |  | <ul><li>`v1.0`</li><li>`v2.0`</li></ul> |  |
+
+
+
+## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.readinessProbe
 
 Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
 
@@ -96,6 +108,63 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 | `periodSeconds` | `integer` |  |  |  |  |
 | `successThreshold` | `integer` |  |  |  |  |
 | `timeoutSeconds` | `integer` |  |  |  |  |
+
+
+
+## <a name="77906215c85bb25ff4a09c6e9eff933cfdc642a3e216b32cc27398d3871f5cd1"></a>postgres.securityContext
+
+Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `allowPrivilegeEscalation` | `boolean` |  |  |  |  |
+| `capabilities.drop[]` | `string[]` |  |  |  |  |
+| `privileged` | `boolean` |  |  |  |  |
+| `readOnlyRootFilesystem` | `boolean` |  |  |  |  |
+| `runAsGroup` | `integer` |  |  |  |  |
+| `runAsNonRoot` | `boolean` |  |  |  |  |
+| `runAsUser` | `integer` |  |  |  |  |
+
+
+
+## <a name="af2a21e0c49f7b5f19356c5c16782524e731e3791ccc5f46a59d2542a0a5fa34"></a>postgres.podSecurityContext
+
+Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `fsGroup` | `integer` |  |  |  |  |
+| `supplementalGroups[]` | `integer[]` |  |  |  |  |
+
+
+
+## <a name="58a6554a3336c2a88493003cdda6e2d6649146fe170659498af8a6aef17ab0d9"></a>postgres.service
+
+Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `annotations` | `object` |  |  |  |  |
+| `clusterIP` | `unknown` |  |  |  |  |
+| `labels` | `object` |  |  |  |  |
+| `loadBalancerIP` | `unknown` |  |  |  |  |
+| `loadBalancerSourceRanges[]` | `string[]` |  |  |  |  |
+| `nodePort` | `unknown` |  |  |  |  |
+| `port` | `integer` |  |  |  |  |
+| `type` | `string` |  |  |  |  |
+
+
+
+## <a name="df162de5f4e8b01560a3f997cd8f6f24efbec775a04fb8133d276ac6c02c14eb"></a>postgres.image
+
+Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `pullPolicy` | `string` |  |  |  |  |
+| `registry` | `string` |  |  |  |  |
+| `repository` | `string` |  |  |  |  |
+| `tag` | `string` |  |  |  |  |
 
 
 
@@ -130,31 +199,16 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 
 
-## <a name="af2a21e0c49f7b5f19356c5c16782524e731e3791ccc5f46a59d2542a0a5fa34"></a>postgres.podSecurityContext
+## <a name="cf1e9b8734bafafb2bed2f380e1d58c26b9000faea599573002fb34b51b15941"></a>postgres.auth
 
 Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
-| `fsGroup` | `integer` |  |  |  |  |
-| `supplementalGroups[]` | `integer[]` |  |  |  |  |
-
-
-
-## <a name="58a6554a3336c2a88493003cdda6e2d6649146fe170659498af8a6aef17ab0d9"></a>postgres.service
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `annotations` | `object` |  |  |  |  |
-| `clusterIP` | `unknown` |  |  |  |  |
-| `labels` | `object` |  |  |  |  |
-| `loadBalancerIP` | `unknown` |  |  |  |  |
-| `loadBalancerSourceRanges[]` | `string[]` |  |  |  |  |
-| `nodePort` | `unknown` |  |  |  |  |
-| `port` | `integer` |  |  |  |  |
-| `type` | `string` |  |  |  |  |
+| `database` | `string` |  |  |  |  |
+| `password` | `string` |  |  |  |  |
+| `postgresPassword` | `string` |  |  |  |  |
+| `username` | `string` |  |  |  |  |
 
 
 
@@ -170,36 +224,7 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 
 
-## <a name="77906215c85bb25ff4a09c6e9eff933cfdc642a3e216b32cc27398d3871f5cd1"></a>postgres.securityContext
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `allowPrivilegeEscalation` | `boolean` |  |  |  |  |
-| `capabilities.drop[]` | `string[]` |  |  |  |  |
-| `privileged` | `boolean` |  |  |  |  |
-| `readOnlyRootFilesystem` | `boolean` |  |  |  |  |
-| `runAsGroup` | `integer` |  |  |  |  |
-| `runAsNonRoot` | `boolean` |  |  |  |  |
-| `runAsUser` | `integer` |  |  |  |  |
-
-
-
-## <a name="df162de5f4e8b01560a3f997cd8f6f24efbec775a04fb8133d276ac6c02c14eb"></a>postgres.image
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `pullPolicy` | `string` |  |  |  |  |
-| `registry` | `string` |  |  |  |  |
-| `repository` | `string` |  |  |  |  |
-| `tag` | `string` |  |  |  |  |
-
-
-
-## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.readinessProbe
+## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.startupProbe
 
 Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
 
@@ -214,16 +239,14 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 
 
-## <a name="cf1e9b8734bafafb2bed2f380e1d58c26b9000faea599573002fb34b51b15941"></a>postgres.auth
+## <a name="fe749e2e13f17c144f1bb9bcc34c633e88ae87ea56a01f596046539e7bb679a2"></a>enrichers.mappers
 
 Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
-| `database` | `string` |  |  |  |  |
-| `password` | `string` |  |  |  |  |
-| `postgresPassword` | `string` |  |  |  |  |
-| `username` | `string` |  |  |  |  |
+| `files` | `object` | External mapper files |  |  |  |
+| `hbs` | `object` | Inline handlebars templates |  |  |  |
 
 
 
@@ -266,6 +289,54 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 
 
+## <a name="7e23563bda966e1a64beb0aefc307dee43538b8c60cab9a6e136029579407e3b"></a>alerting.route
+
+Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `child_routes[]` | `object[]` | Nested routes |  |  |  |
+| `continue` | `boolean` | Continue processing child routes |  |  |  |
+| `group_by[]` | `string[]` | Group by labels |  |  |  |
+| `receiver` | `string` | Default receiver name |  |  |  |
+
+
+
+## <a name="c5886cd4d1a770ae982d23dd96b17821e133011cd1e9eeab72bd50773987c1f9"></a>Alert receivers
+
+Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `name` | `string` | Receiver name |  |  |  |
+| `webhook_configs[].send_resolved` | `boolean` | Send resolved notifications |  |  |  |
+| `webhook_configs[].url` | `string` | Webhook URL |  |  |  |
+
+
+
+## <a name="0b9d1b3ee17bbb3cb8519d7169bc1511a9ec0296b00de5edd27884bb56b83fc9"></a>Jiralert configuration file contents
+
+Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `defaults` | `object` | Global default settings |  |  |  |
+| `receivers[].name` | `string` |  |  |  |  |
+| `receivers[].project` | `string` |  |  |  |  |
+| `template` | `string` | Template file path |  |  |  |
+
+
+
+## <a name="401d33198791f650ad476ed559af6c56b90aef91959490a41c9da98e92a4d2be"></a>controller.publisher
+
+Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `queueSize` | `integer` | Publisher queue size |  |  |  |
+
+
+
 ## <a name="90f9f0a1ce92c2403fe644f6334a8a302e64f536db3e90df1ffbb3f1a2574781"></a>controller.resources
 
 Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
@@ -286,65 +357,4 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
 | `queueSize` | `integer` | Collector queue size |  |  |  |
-
-
-
-## <a name="401d33198791f650ad476ed559af6c56b90aef91959490a41c9da98e92a4d2be"></a>controller.publisher
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `queueSize` | `integer` | Publisher queue size |  |  |  |
-
-
-
-## <a name="examples/helmchart/foo.schema.json"></a>Example Schema
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `enabled` | `boolean` | Flag to enable or disable the item. | `true` |  |  |
-| `name` | `string` | **The name of the item.** |  |  |  |
-| `settings.replicas` | `integer` | **Number of replicas.** | `1` |  |  |
-| `test-value` | `string` | A test string value. | `foo` |  | **Any Of:**<ul><li>foo</li><li>bar</li><li>baz</li></ul> |
-| `version` | `string` | **Version identifier.** |  | <ul><li>`v1.0`</li><li>`v2.0`</li></ul> |  |
-
-
-
-## <a name="7e23563bda966e1a64beb0aefc307dee43538b8c60cab9a6e136029579407e3b"></a>alerting.route
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `child_routes[]` | `object[]` | Nested routes |  |  |  |
-| `continue` | `boolean` | Continue processing child routes |  |  |  |
-| `group_by[]` | `string[]` | Group by labels |  |  |  |
-| `receiver` | `string` | Default receiver name |  |  |  |
-
-
-
-## <a name="fe749e2e13f17c144f1bb9bcc34c633e88ae87ea56a01f596046539e7bb679a2"></a>enrichers.mappers
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `files` | `object` | External mapper files |  |  |  |
-| `hbs` | `object` | Inline handlebars templates |  |  |  |
-
-
-
-## <a name="0b9d1b3ee17bbb3cb8519d7169bc1511a9ec0296b00de5edd27884bb56b83fc9"></a>Jiralert configuration file contents
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `defaults` | `object` | Global default settings |  |  |  |
-| `receivers[].name` | `string` |  |  |  |  |
-| `receivers[].project` | `string` |  |  |  |  |
-| `template` | `string` | Template file path |  |  |  |
 
