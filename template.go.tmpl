@@ -16,6 +16,8 @@
 {{ define "Schema" }}
 ## <a name="{{ .ID }}"></a>{{ .Title }}
 
+Referenced by Schema ID: <a href="#{{ .ReferencedByID }}">{{ .ReferencedByID }}</a>
+
 | Key | Type | Description | Default | Required |
 |-----|------|-------------|---------|----------|
 {{- range .Entries }}

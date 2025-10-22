@@ -11,9 +11,10 @@ import (
 )
 
 type DocSchemaRootEntry struct {
-	Title   string           `json:"title"`
-	Entries []DocSchemaEntry `json:"entries"`
-	ID      string           `json:"id,omitempty"`
+	Title          string           `json:"title"`
+	Entries        []DocSchemaEntry `json:"entries"`
+	ID             string           `json:"id,omitempty"`
+	ReferencedByID string           `json:"referenced_by_id"`
 }
 
 func (dre *DocSchemaRootEntry) SortEntries() {
@@ -121,9 +122,10 @@ func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, r
 		}
 	}
 	newRootEntry := DocSchemaRootEntry{
-		Title:   title,
-		Entries: []DocSchemaEntry{},
-		ID:      id,
+		Title:          title,
+		Entries:        []DocSchemaEntry{},
+		ID:             id,
+		ReferencedByID: *ds.Schema.Schema.ID,
 	}
 	rootEntry.Entries = append(rootEntry.Entries, DocSchemaEntry{
 		Key:          path,
