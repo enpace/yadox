@@ -30,7 +30,8 @@ type DocSchemaEntry struct {
 	Default      string   `json:"default"`
 	Required     bool     `json:"required"`
 	ReferencedID string   `json:"referenced_id"`
-	Examples     []string `json:"examples`
+	Examples     []string `json:"examples"`
+	AnyOf        []any    `json:"any_of,omitempty"`
 }
 
 type DocSchema struct {
@@ -139,6 +140,66 @@ func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, r
 	return &newRootEntry, nil
 }
 
+func (ds *DocSchema) getEntry(key string, schema *jsonschema.SchemaOrBool, path string, parentSchema *jsonschema.SchemaOrBool) (DocSchemaEntry, error) {
+	objectType := "unknown"
+	if schema.TypeObject.Type != nil && schema.TypeObject.Type.SimpleTypes != nil {
+		objectType = fmt.Sprintf("%s", *schema.TypeObject.Type.SimpleTypes)
+	}
+	arrayType := "unknown"
+	if schema.TypeObject.Items != nil && schema.TypeObject.Items.SchemaOrBool != nil && schema.TypeObject.Items.SchemaOrBool.TypeObject != nil {
+		arrayType = fmt.Sprintf("%s", *schema.TypeObject.Items.SchemaOrBool.TypeObject.Type.SimpleTypes)
+	}
+	propType := "unknown"
+	if schema.TypeObject.Type != nil && schema.TypeObject.Type.SimpleTypes != nil {
+		propType = fmt.Sprintf("%s", *schema.TypeObject.Type.SimpleTypes)
+	}
+	if objectType == "array" {
+		propType = arrayType + "[]"
+	}
+	anyOf := []any{}
+	if schema.TypeObject.AnyOf != nil {
+		for _, anyOfSchema := range schema.TypeObject.AnyOf {
+			anyOf = append(anyOf, fmt.Sprintf("%v", *anyOfSchema.TypeObject.Const))
+		}
+	}
+	fmt.Printf("Processing property: %s - %s\n", path, propType)
+	description := ""
+	if schema.TypeObject.Description != nil {
+		description = *schema.TypeObject.Description
+	}
+	defaultValue := ""
+	if schema.TypeObject.Default != nil {
+		defaultValue = fmt.Sprintf("%v", *schema.TypeObject.Default)
+	}
+	examples := []string{}
+	if schema.TypeObject.Examples != nil {
+		examples = make([]string, len(schema.TypeObject.Examples))
+		for i, example := range schema.TypeObject.Examples {
+			examples[i] = fmt.Sprintf("%v", example)
+		}
+	}
+	required := false
+	if parentSchema != nil && parentSchema.TypeObject != nil && parentSchema.TypeObject.Properties != nil {
+		for _, reqKey := range parentSchema.TypeObject.Required {
+			if reqKey == key {
+				required = true
+				break
+			}
+		}
+	}
+	entry := DocSchemaEntry{
+		Key:          path,
+		Type:         propType,
+		Description:  description,
+		Default:      defaultValue,
+		Required:     required,
+		ReferencedID: "",
+		Examples:     examples,
+		AnyOf:        anyOf,
+	}
+	return entry, nil
+}
+
 func (ds *DocSchema) processProperty(
 	key string,
 	schema *jsonschema.SchemaOrBool,
@@ -170,7 +231,6 @@ func (ds *DocSchema) processProperty(
 		rootEntry = newRootEntry
 		path = ""
 	}
-	arrayType := "unknown"
 	if schema.TypeObject != nil {
 		propertiesFound := false
 		if schema.TypeObject.Type != nil {
@@ -183,7 +243,6 @@ func (ds *DocSchema) processProperty(
 					if len(properties) > 0 {
 						fmt.Printf("Found array item properties for path: %s, properties: %v\n", path, properties)
 					}
-					arrayType = fmt.Sprintf("%s", *schema.TypeObject.Items.SchemaOrBool.TypeObject.Type.SimpleTypes)
 				}
 			}
 			for key, prop := range properties {
@@ -195,46 +254,9 @@ func (ds *DocSchema) processProperty(
 			}
 		}
 		if !propertiesFound {
-			propType := "unknown"
-			if schema.TypeObject.Type != nil && schema.TypeObject.Type.SimpleTypes != nil {
-				propType = fmt.Sprintf("%s", *schema.TypeObject.Type.SimpleTypes)
-			}
-			if objectType == "array" {
-				propType = arrayType + "[]"
-			}
-			fmt.Printf("Processing property: %s - %s\n", path, propType)
-			description := ""
-			if schema.TypeObject.Description != nil {
-				description = *schema.TypeObject.Description
-			}
-			defaultValue := ""
-			if schema.TypeObject.Default != nil {
-				defaultValue = fmt.Sprintf("%v", *schema.TypeObject.Default)
-			}
-			examples := []string{}
-			if schema.TypeObject.Examples != nil {
-				examples = make([]string, len(schema.TypeObject.Examples))
-				for i, example := range schema.TypeObject.Examples {
-					examples[i] = fmt.Sprintf("%v", example)
-				}
-			}
-			required := false
-			if parentSchema != nil && parentSchema.TypeObject != nil && parentSchema.TypeObject.Properties != nil {
-				for _, reqKey := range parentSchema.TypeObject.Required {
-					if reqKey == key {
-						required = true
-						break
-					}
-				}
-			}
-			entry := DocSchemaEntry{
-				Key:          path,
-				Type:         propType,
-				Description:  description,
-				Default:      defaultValue,
-				Required:     required,
-				ReferencedID: "",
-				Examples:     examples,
+			entry, err := ds.getEntry(key, schema, path, parentSchema)
+			if err != nil {
+				return err
 			}
 			rootEntry.Entries = append(rootEntry.Entries, entry)
 			return nil

@@ -25,15 +25,26 @@
 {{- end -}}
 {{- end }}
 
+{{ define "Extra" -}}
+{{- if .AnyOf -}}
+**Any Of:**<ul>
+{{- range .AnyOf -}}
+<li>{{ . }}</li>
+{{- end -}}
+</ul>
+{{- end -}}
+{{- end }}
+
 {{ define "Schema" }}
 ## <a name="{{ .ID }}"></a>{{ .Title }}
 
 Referenced by Schema ID: <a href="#{{ .ReferencedByID }}">{{ .ReferencedByID }}</a>
 
-| Key | Type | Description | Default | Examples |
-|-----|------|-------------|---------|----------|
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
 {{- range .Entries }}
-| `{{ .Key }}` | `{{ .Type }}` | {{ template "Description" . }} | {{ template "Default" . }} | {{ template "Examples" . }} |
+| `{{ .Key }}` | `{{ .Type }}` | {{ template "Description" . }} | {{ template "Default" . }} | {{ template "Examples" . }} | {{ template "Extra" . }} |
+
 {{- end }}
 {{end}}
 

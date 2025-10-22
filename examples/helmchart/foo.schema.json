@@ -12,6 +12,16 @@
             "description": "Version identifier.",
             "examples": ["v1.0", "v2.0"]
         },
+        "test-value": {
+            "type": "string",
+            "description": "A test string value.",
+            "default": "foo",
+            "anyOf": [
+                {"const": "foo"},
+                {"const": "bar"},
+                {"const": "baz"}
+            ]
+        },
         "enabled": {
             "type": "boolean",
             "description": "Flag to enable or disable the item.",
