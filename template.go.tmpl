@@ -13,15 +13,25 @@
 {{- end -}}
 {{- end }}
 
+{{ define "Examples" -}}
+{{- if .Examples -}}
+<ul>
+{{- range .Examples -}}
+<li>`{{ . }}`</li>
+{{- end -}}
+</ul>
+{{- end -}}
+{{- end }}
+
 {{ define "Schema" }}
 ## <a name="{{ .ID }}"></a>{{ .Title }}
 
 Referenced by Schema ID: <a href="#{{ .ReferencedByID }}">{{ .ReferencedByID }}</a>
 
-| Key | Type | Description | Default | Required |
-|-----|------|-------------|---------|----------|
+| Key | Type | Description | Default | Required | Examples |
+|-----|------|-------------|---------|----------|----------|
 {{- range .Entries }}
-| `{{ .Key }}` | `{{ .Type }}` | {{ template "Description" . }} | {{ template "Default" . }} | `{{ .Required }}` |
+| `{{ .Key }}` | `{{ .Type }}` | {{ template "Description" . }} | {{ template "Default" . }} | `{{ .Required }}` | {{ template "Examples" . }} |
 {{- end }}
 {{end}}
 

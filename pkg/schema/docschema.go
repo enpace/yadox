@@ -24,12 +24,13 @@ func (dre *DocSchemaRootEntry) SortEntries() {
 }
 
 type DocSchemaEntry struct {
-	Key          string `json:"key"`
-	Type         string `json:"type"`
-	Description  string `json:"description"`
-	Default      string `json:"default"`
-	Required     bool   `json:"required"`
-	ReferencedID string `json:"referenced_id"`
+	Key          string   `json:"key"`
+	Type         string   `json:"type"`
+	Description  string   `json:"description"`
+	Default      string   `json:"default"`
+	Required     bool     `json:"required"`
+	ReferencedID string   `json:"referenced_id"`
+	Examples     []string `json:"examples`
 }
 
 type DocSchema struct {
@@ -210,6 +211,13 @@ func (ds *DocSchema) processProperty(
 			if schema.TypeObject.Default != nil {
 				defaultValue = fmt.Sprintf("%v", *schema.TypeObject.Default)
 			}
+			examples := []string{}
+			if schema.TypeObject.Examples != nil {
+				examples = make([]string, len(schema.TypeObject.Examples))
+				for i, example := range schema.TypeObject.Examples {
+					examples[i] = fmt.Sprintf("%v", example)
+				}
+			}
 			required := false
 			if parentSchema != nil && parentSchema.TypeObject != nil && parentSchema.TypeObject.Properties != nil {
 				for _, reqKey := range parentSchema.TypeObject.Required {
@@ -226,6 +234,7 @@ func (ds *DocSchema) processProperty(
 				Default:      defaultValue,
 				Required:     required,
 				ReferencedID: "",
+				Examples:     examples,
 			}
 			rootEntry.Entries = append(rootEntry.Entries, entry)
 			return nil
