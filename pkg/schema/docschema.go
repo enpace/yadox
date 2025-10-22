@@ -37,11 +37,11 @@ type DocSchema struct {
 	Depth   int
 }
 
-func NewDocSchema(schema *Schema) *DocSchema {
+func NewDocSchema(schema *Schema, depth int) *DocSchema {
 	return &DocSchema{
 		Schema:  schema,
 		Entries: []*DocSchemaRootEntry{},
-		Depth:   2,
+		Depth:   depth,
 	}
 }
 
@@ -128,7 +128,7 @@ func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, r
 	rootEntry.Entries = append(rootEntry.Entries, DocSchemaEntry{
 		Key:          path,
 		Type:         "object",
-		Description:  fmt.Sprintf("See section: %s", title),
+		Description:  title,
 		ReferencedID: id,
 	})
 	ds.Entries = append(ds.Entries, &newRootEntry)
@@ -159,7 +159,7 @@ func (ds *DocSchema) processProperty(
 	if parentPath == "" {
 		path = key
 	}
-	if strings.Count(path, ".") >= ds.Depth && hasProperties {
+	if strings.Count(path, ".")+1 >= ds.Depth && hasProperties {
 		newRootEntry, err := ds.ResetSchema(path, schema, rootEntry)
 		if err != nil {
 			return err

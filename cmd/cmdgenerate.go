@@ -20,6 +20,7 @@ func init() {
 			template, _ := cmd.Flags().GetString("template")
 			output, _ := cmd.Flags().GetString("output")
 			overwrite, _ := cmd.Flags().GetBool("overwrite")
+			depth, _ := cmd.Flags().GetInt("depth")
 			for _, schemaFile := range schemas {
 				cmd.Printf("Processing schema file: %s\n", schemaFile)
 				jsonSchema := schema.NewSchema(schemaFile)
@@ -27,7 +28,7 @@ func init() {
 					panic(fmt.Sprintf("Error loading schema: %v\n", err))
 				}
 				cmd.Printf("Loaded schema ID: %s\n", *jsonSchema.Schema.ID)
-				docSchema := schema.NewDocSchema(jsonSchema)
+				docSchema := schema.NewDocSchema(jsonSchema, depth)
 				if err := docSchema.Generate(); err != nil {
 					panic(fmt.Sprintf("Error generating documentation: %v\n", err))
 				}

@@ -1,8 +1,15 @@
 {{ define "Description" -}}
 {{- if .ReferencedID -}}
-See section: [{{ .Description }}](#{{ .ReferencedID }})
+[{{ .Description }}](#{{ .ReferencedID }})
 {{- else -}}
 {{ .Description }}
+{{- end -}}
+{{- end }}
+
+{{ define "Default" -}}
+{{- if eq .Default "" -}}
+{{- else -}}
+`{{ .Default }}`
 {{- end -}}
 {{- end }}
 
@@ -12,7 +19,7 @@ See section: [{{ .Description }}](#{{ .ReferencedID }})
 | Key | Type | Description | Default | Required |
 |-----|------|-------------|---------|----------|
 {{- range .Entries }}
-| `{{ .Key }}` | `{{ .Type }}` | {{ template "Description" . }} | `{{ .Default }}` | `{{ .Required }}` |
+| `{{ .Key }}` | `{{ .Type }}` | {{ template "Description" . }} | {{ template "Default" . }} | `{{ .Required }}` |
 {{- end }}
 {{end}}
 
