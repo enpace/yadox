@@ -102,7 +102,7 @@ func (ds *DocSchema) Render(templateFile string, output string, overwrite bool) 
 	return nil
 }
 
-func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, rootEntry *DocSchemaRootEntry) (*DocSchemaRootEntry, error) {
+func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, rootEntry *DocSchemaRootEntry, objectType string) (*DocSchemaRootEntry, error) {
 	title := path
 	id := "unknown"
 	if schema.TypeObject != nil {
@@ -125,7 +125,7 @@ func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, r
 	}
 	rootEntry.Entries = append(rootEntry.Entries, DocSchemaEntry{
 		Key:          path,
-		Type:         "object",
+		Type:         objectType,
 		Description:  title,
 		ReferencedID: id,
 	})
@@ -230,7 +230,7 @@ func (ds *DocSchema) processProperty(
 		}
 
 		if strings.Count(path, ".")+1 >= ds.Depth && hasProperties {
-			newRootEntry, err := ds.ResetSchema(path, schema, rootEntry)
+			newRootEntry, err := ds.ResetSchema(path, schema, rootEntry, objectType)
 			if err != nil {
 				return err
 			}
