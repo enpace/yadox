@@ -3,6 +3,7 @@ package schema
 import (
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 	"text/template"
 
@@ -10,15 +11,24 @@ import (
 )
 
 type DocSchemaRootEntry struct {
-	Title   string
-	Entries []*DocSchemaEntry
+	Title   string           `json:"title"`
+	Entries []DocSchemaEntry `json:"entries"`
+	ID      string           `json:"id,omitempty"`
+}
+
+func (dre *DocSchemaRootEntry) SortEntries() {
+	sort.Slice(dre.Entries, func(i, j int) bool {
+		return dre.Entries[i].Key < dre.Entries[j].Key
+	})
 }
 
 type DocSchemaEntry struct {
-	Key         string
-	Type        string
-	Description string
-	Default     string
+	Key          string `json:"key"`
+	Type         string `json:"type"`
+	Description  string `json:"description"`
+	Default      string `json:"default"`
+	Required     bool   `json:"required"`
+	ReferencedID string `json:"referenced_id"`
 }
 
 type DocSchema struct {
@@ -48,10 +58,11 @@ func (ds *DocSchema) Generate() error {
 	}
 	rootEntry := DocSchemaRootEntry{
 		Title:   title,
-		Entries: []*DocSchemaEntry{},
+		Entries: []DocSchemaEntry{},
+		ID:      *ds.Schema.Schema.ID,
 	}
 	ds.Entries = append(ds.Entries, &rootEntry)
-	ds.processProperty("", &jsonschema.SchemaOrBool{TypeObject: ds.Schema.Schema}, "", &rootEntry)
+	ds.processProperty("", &jsonschema.SchemaOrBool{TypeObject: ds.Schema.Schema}, "", nil, &rootEntry)
 	return nil
 }
 
@@ -80,7 +91,14 @@ func (ds *DocSchema) Render(templateFile string, output string, overwrite bool) 
 		return err
 	}
 	defer f.Close()
-	err = tmpl.Execute(f, ds.Entries)
+	entries := make([]DocSchemaRootEntry, len(ds.Entries))
+	for i, entryPtr := range ds.Entries {
+		if entryPtr != nil {
+			entries[i] = *entryPtr
+			entries[i].SortEntries()
+		}
+	}
+	err = tmpl.Execute(f, entries)
 	if err != nil {
 		return err
 	}
@@ -89,6 +107,7 @@ func (ds *DocSchema) Render(templateFile string, output string, overwrite bool) 
 
 func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, rootEntry *DocSchemaRootEntry) (*DocSchemaRootEntry, error) {
 	title := "unknown"
+	id := "unknown"
 	if schema.TypeObject != nil {
 		if schema.TypeObject.Title != nil {
 			title = *schema.TypeObject.Title
@@ -97,22 +116,32 @@ func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, r
 				title = *schema.TypeObject.Description
 			}
 		}
+		if schema.TypeObject.ID != nil {
+			id = *schema.TypeObject.ID
+		}
 	}
 	newRootEntry := DocSchemaRootEntry{
 		Title:   title,
-		Entries: []*DocSchemaEntry{},
+		Entries: []DocSchemaEntry{},
+		ID:      id,
 	}
-	rootEntry.Entries = append(rootEntry.Entries, &DocSchemaEntry{
-		Key:         path,
-		Type:        "object",
-		Description: fmt.Sprintf("See section: %s", title),
+	rootEntry.Entries = append(rootEntry.Entries, DocSchemaEntry{
+		Key:          path,
+		Type:         "object",
+		Description:  fmt.Sprintf("See section: %s", title),
+		ReferencedID: id,
 	})
 	ds.Entries = append(ds.Entries, &newRootEntry)
 	rootEntry = &newRootEntry
 	return &newRootEntry, nil
 }
 
-func (ds *DocSchema) processProperty(key string, schema *jsonschema.SchemaOrBool, parentPath string, rootEntry *DocSchemaRootEntry) error {
+func (ds *DocSchema) processProperty(
+	key string,
+	schema *jsonschema.SchemaOrBool,
+	parentPath string,
+	parentSchema *jsonschema.SchemaOrBool,
+	rootEntry *DocSchemaRootEntry) error {
 	hasProperties := false
 	objectType := "unknown"
 	if schema.TypeObject != nil {
@@ -156,7 +185,7 @@ func (ds *DocSchema) processProperty(key string, schema *jsonschema.SchemaOrBool
 			}
 			for key, prop := range properties {
 				propertiesFound = true
-				err := ds.processProperty(key, &prop, path, rootEntry)
+				err := ds.processProperty(key, &prop, path, schema, rootEntry)
 				if err != nil {
 					return err
 				}
@@ -177,15 +206,26 @@ func (ds *DocSchema) processProperty(key string, schema *jsonschema.SchemaOrBool
 			}
 			defaultValue := ""
 			if schema.TypeObject.Default != nil {
-				defaultValue = fmt.Sprintf("%v", schema.TypeObject.Default)
+				defaultValue = fmt.Sprintf("%v", *schema.TypeObject.Default)
+			}
+			required := false
+			if parentSchema != nil && parentSchema.TypeObject != nil && parentSchema.TypeObject.Properties != nil {
+				for _, reqKey := range parentSchema.TypeObject.Required {
+					if reqKey == key {
+						required = true
+						break
+					}
+				}
 			}
 			entry := DocSchemaEntry{
-				Key:         path,
-				Type:        propType,
-				Description: description,
-				Default:     defaultValue,
+				Key:          path,
+				Type:         propType,
+				Description:  description,
+				Default:      defaultValue,
+				Required:     required,
+				ReferencedID: "",
 			}
-			rootEntry.Entries = append(rootEntry.Entries, &entry)
+			rootEntry.Entries = append(rootEntry.Entries, entry)
 			return nil
 		}
 		return nil

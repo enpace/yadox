@@ -1,5 +1,21 @@
-{{define "SimpleTemplate"}}
-Hello World!
+{{ define "Description" -}}
+{{- if .ReferencedID -}}
+See section: [{{ .Description }}](#{{ .ReferencedID }})
+{{- else -}}
+{{ .Description }}
+{{- end -}}
+{{- end }}
+
+{{ define "Schema" }}
+## <a name="{{ .ID }}"></a>{{ .Title }}
+
+| Key | Type | Description | Default | Required |
+|-----|------|-------------|---------|----------|
+{{- range .Entries }}
+| `{{ .Key }}` | `{{ .Type }}` | {{ template "Description" . }} | `{{ .Default }}` | `{{ .Required }}` |
+{{- end }}
 {{end}}
 
-{{template "SimpleTemplate" .}}
+{{ range . }}
+{{ template "Schema" . }}
+{{ end }}
