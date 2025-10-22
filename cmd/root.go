@@ -60,7 +60,7 @@ func init() {
 		generateCmd.PersistentFlags().BoolP("overwrite", "w", false, "overwrite existing file")
 		generateCmd.PersistentFlags().StringSliceP("schemas", "s", nil, "list of JSON schema files to process (required)")
 		generateCmd.MarkPersistentFlagRequired("schemas")
-		generateCmd.PersistentFlags().StringP("template", "m", "template.go.tmpl", "template file for documentation generation")
+		generateCmd.PersistentFlags().StringP("template", "m", "", "template file for documentation generation")
 		generateCmd.PersistentFlags().Int("depth", 2, "depth of schema documentation generation")
 	}
 

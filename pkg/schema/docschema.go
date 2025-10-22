@@ -1,6 +1,7 @@
 package schema
 
 import (
+	"encoding/base64"
 	"fmt"
 	"os"
 	"sort"
@@ -9,6 +10,8 @@ import (
 
 	jsonschema "github.com/swaggest/jsonschema-go"
 )
+
+var defaultTemplateContent = "e3sgZGVmaW5lICJEZXNjcmlwdGlvbiIgLX19Cnt7LSBpZiAuUmVxdWlyZWQgfX0qKnt7IGVuZCAtfX0Ke3stIGlmIC5SZWZlcmVuY2VkSUQgLX19Clt7eyAuRGVzY3JpcHRpb24gfX1dKCN7eyAuUmVmZXJlbmNlZElEIH19KQp7ey0gZWxzZSAtfX0Ke3sgLkRlc2NyaXB0aW9uIH19Cnt7LSBlbmQgLX19Cnt7LSBpZiAuUmVxdWlyZWQgfX0qKnt7IGVuZCAtfX0Ke3stIGVuZCB9fQoKe3sgZGVmaW5lICJEZWZhdWx0IiAtfX0Ke3stIGlmIGVxIC5EZWZhdWx0ICIiIC19fQp7ey0gZWxzZSAtfX0KYHt7IC5EZWZhdWx0IH19YAp7ey0gZW5kIC19fQp7ey0gZW5kIH19Cgp7eyBkZWZpbmUgIkV4YW1wbGVzIiAtfX0Ke3stIGlmIC5FeGFtcGxlcyAtfX0KPHVsPgp7ey0gcmFuZ2UgLkV4YW1wbGVzIC19fQo8bGk+YHt7IC4gfX1gPC9saT4Ke3stIGVuZCAtfX0KPC91bD4Ke3stIGVuZCAtfX0Ke3stIGVuZCB9fQoKe3sgZGVmaW5lICJFeHRyYSIgLX19Cnt7LSBpZiAuQW55T2YgLX19CioqQW55IE9mOioqPHVsPgp7ey0gcmFuZ2UgLkFueU9mIC19fQo8bGk+e3sgLiB9fTwvbGk+Cnt7LSBlbmQgLX19CjwvdWw+Cnt7LSBlbmQgLX19Cnt7LSBlbmQgfX0KCnt7IGRlZmluZSAiU2NoZW1hIiB9fQojIyA8YSBuYW1lPSJ7eyAuSUQgfX0iPjwvYT57eyAuVGl0bGUgfX0KClJlZmVyZW5jZWQgYnkgU2NoZW1hIElEOiA8YSBocmVmPSIje3sgLlJlZmVyZW5jZWRCeUlEIH19Ij57eyAuUmVmZXJlbmNlZEJ5SUQgfX08L2E+Cgp8IEtleSB8IFR5cGUgfCBEZXNjcmlwdGlvbiB8IERlZmF1bHQgfCBFeGFtcGxlcyB8IEV4dHJhIHwKfC0tLS0tfC0tLS0tLXwtLS0tLS0tLS0tLS0tfC0tLS0tLS0tLXwtLS0tLS0tLS0tfC0tLS0tLS18Cnt7LSByYW5nZSAuRW50cmllcyB9fQp8IGB7eyAuS2V5IH19YCB8IGB7eyAuVHlwZSB9fWAgfCB7eyB0ZW1wbGF0ZSAiRGVzY3JpcHRpb24iIC4gfX0gfCB7eyB0ZW1wbGF0ZSAiRGVmYXVsdCIgLiB9fSB8IHt7IHRlbXBsYXRlICJFeGFtcGxlcyIgLiB9fSB8IHt7IHRlbXBsYXRlICJFeHRyYSIgLiB9fSB8Cgp7ey0gZW5kIH19Cnt7ZW5kfX0KCnt7IHJhbmdlIC4gfX0Ke3sgdGVtcGxhdGUgIlNjaGVtYSIgLiB9fQp7eyBlbmQgfX0="
 
 type DocSchemaRootEntry struct {
 	Title          string           `json:"title"`
@@ -64,6 +67,13 @@ func (ds *DocSchema) Generate() error {
 }
 
 func LoadTemplate(templateFile string) (*template.Template, error) {
+	if templateFile == "" {
+		decoded, err := base64.StdEncoding.DecodeString(defaultTemplateContent)
+		if err != nil {
+			return nil, err
+		}
+		return template.New("default").Parse(string(decoded))
+	}
 	return template.ParseFiles(templateFile)
 }
 
