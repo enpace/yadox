@@ -39,6 +39,30 @@ func init() {
 
 	// Example of local flag (only for root command)
 	rootCmd.Flags().BoolP("toggle", "t", false, "Example toggle flag")
+	commands := rootCmd.Commands()
+	var versionCmd *cobra.Command
+	var generateCmd *cobra.Command
+	for _, c := range commands {
+		if c.Name() == "version" {
+			versionCmd = c
+		}
+		if c.Name() == "generate" {
+			generateCmd = c
+		}
+	}
+	if versionCmd == nil || generateCmd == nil {
+		fmt.Fprintln(os.Stderr, "a command was not registered.")
+		os.Exit(1)
+
+	}
+	if generateCmd != nil {
+		generateCmd.PersistentFlags().StringP("output", "o", "README.md", "output file path")
+		generateCmd.PersistentFlags().BoolP("overwrite", "w", false, "overwrite existing file")
+		generateCmd.PersistentFlags().StringSliceP("schemas", "s", nil, "list of JSON schema files to process (required)")
+		generateCmd.MarkPersistentFlagRequired("schemas")
+		generateCmd.PersistentFlags().StringP("template", "m", "template.go.tmpl", "template file for documentation generation")
+	}
+
 }
 
 // initConfig reads in config file and ENV variables if set.

@@ -1,0 +1,26 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Image",
+    "type": "object",
+    "description": "Container image configuration for Pharos",
+    "properties": {
+        "registry": {
+            "type": "string",
+            "description": "Registry for pharos image"
+        },
+        "repository": {
+            "type": "string",
+            "description": "Repository for pharos image"
+        },
+        "pullPolicy": {
+            "type": "string",
+            "description": "Image pull policy",
+            "enum": ["Always", "IfNotPresent", "Never"]
+        },
+        "foo": {
+            "$ref": "foo.schema.json"
+        }
+    },
+    "required": ["registry", "repository", "pullPolicy"],
+    "additionalProperties": false
+}
