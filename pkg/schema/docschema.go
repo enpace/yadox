@@ -230,7 +230,11 @@ func (ds *DocSchema) processProperty(
 		}
 
 		if strings.Count(path, ".")+1 >= ds.Depth && hasProperties {
-			newRootEntry, err := ds.ResetSchema(path, schema, rootEntry, objectType)
+			propType := objectType
+			if objectType == "array" {
+				propType = "object[]"
+			}
+			newRootEntry, err := ds.ResetSchema(path, schema, rootEntry, propType)
 			if err != nil {
 				return err
 			}
