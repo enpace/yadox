@@ -106,7 +106,7 @@ func (ds *DocSchema) Render(templateFile string, output string, overwrite bool) 
 }
 
 func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, rootEntry *DocSchemaRootEntry) (*DocSchemaRootEntry, error) {
-	title := "unknown"
+	title := path
 	id := "unknown"
 	if schema.TypeObject != nil {
 		if schema.TypeObject.Title != nil {
