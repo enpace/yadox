@@ -123,8 +123,12 @@ func (ds *DocSchema) ResetSchema(path string, schema *jsonschema.SchemaOrBool, r
 		ID:             id,
 		ReferencedByID: *ds.Schema.Schema.ID,
 	}
+	cleanPath := path
+	if strings.HasSuffix(path, "[]") {
+		cleanPath = strings.TrimSuffix(path, "[]")
+	}
 	rootEntry.Entries = append(rootEntry.Entries, DocSchemaEntry{
-		Key:          path,
+		Key:          cleanPath,
 		Type:         objectType,
 		Description:  title,
 		ReferencedID: id,
@@ -181,8 +185,12 @@ func (ds *DocSchema) getEntry(key string, schema *jsonschema.SchemaOrBool, path 
 			}
 		}
 	}
+	cleanPath := path
+	if strings.HasSuffix(path, "[]") {
+		cleanPath = strings.TrimSuffix(path, "[]")
+	}
 	entry := DocSchemaEntry{
-		Key:          path,
+		Key:          cleanPath,
 		Type:         propType,
 		Description:  description,
 		Default:      defaultValue,
