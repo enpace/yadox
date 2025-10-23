@@ -2,6 +2,8 @@
 
 YaDox generates markdown documentation suitable for README.md from JSON schema files.
 
+If you have a schema for your YAML, you can use it to automatically document it, e.g. using CICD.
+
 Features:
 
 - Resolves and tries to load all references in schema files.
@@ -40,3 +42,18 @@ Global Flags:
 You can use custom templates by specifying a template file. Change the builtin template to your needs. 
 
 The builtin template can be found [here](./template.go.tmpl)
+
+## TODO
+
+This project is in an early stage, there are some things on the roadmap:
+
+- Resolving templates located on webservers (http)
+- Improve documentation of non-leaf properties
+- Write into a section of an existing readme file
+- Schaffold a JSON schema from a yaml file.
+
+## Support
+
+This project is under patronage of
+
+[![Support](docs/whitepaper/media/enpace-small.png)](https://enpace.ch)
