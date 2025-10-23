@@ -10,7 +10,7 @@
 
 
 
-## <a name="examples/helmchart/values.schema.json"></a>Pharos Helm Chart Values
+## <a name="./examples/helmchart/values.schema.json"></a>Pharos Helm Chart Values
 
 Referenced by Schema ID: <a href="#"></a>
 
@@ -82,9 +82,42 @@ Referenced by Schema ID: <a href="#"></a>
 
 
 
+## <a name="16073839309359a9ec90b729c1fb56d8b2f9458c566406abecb7ad995e51b637"></a>controller.collector
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `queueSize` | `integer` | Collector queue size |  |  |  |
+
+
+
+## <a name="401d33198791f650ad476ed559af6c56b90aef91959490a41c9da98e92a4d2be"></a>controller.publisher
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `queueSize` | `integer` | Publisher queue size |  |  |  |
+
+
+
+## <a name="90f9f0a1ce92c2403fe644f6334a8a302e64f536db3e90df1ffbb3f1a2574781"></a>controller.resources
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `limits.cpu` | `string` | CPU limit |  |  |  |
+| `limits.memory` | `string` | Memory limit |  |  |  |
+| `requests.cpu` | `string` | CPU request |  |  |  |
+| `requests.memory` | `string` | Memory request |  |  |  |
+
+
+
 ## <a name="examples/helmchart/foo.schema.json"></a>Example Schema
 
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
@@ -96,159 +129,9 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 
 
-## <a name="8866942597328b528486c94b56a01b1642bd6ec870bb319085cdcab95febbda9"></a>prometheus.auth
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `password` | `string` | Basic auth password |  |  |  |
-| `token` | `string` | Bearer token |  |  |  |
-| `username` | `string` | Basic auth username |  |  |  |
-
-
-
-## <a name="863fed7e0545f61d05589aac4db751a72f0dd45dc19ffcf8a3e14a3286071646"></a>prometheus.authFromSecret
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `enabled` | `boolean` | Enable reading auth from secret |  |  |  |
-| `existingSecret` | `string` | Secret name |  |  |  |
-| `passwordKey` | `string` | Key for password |  |  |  |
-| `tokenKey` | `string` | Key for token |  |  |  |
-| `usernameKey` | `string` | Key for username |  |  |  |
-
-
-
-## <a name="0b9d1b3ee17bbb3cb8519d7169bc1511a9ec0296b00de5edd27884bb56b83fc9"></a>Jiralert configuration file contents
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `defaults` | `object` | Global default settings |  |  |  |
-| `receivers[].name` | `string` |  |  |  |  |
-| `receivers[].project` | `string` |  |  |  |  |
-| `template` | `string` | Template file path |  |  |  |
-
-
-
-## <a name="af2a21e0c49f7b5f19356c5c16782524e731e3791ccc5f46a59d2542a0a5fa34"></a>postgres.podSecurityContext
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `fsGroup` | `integer` |  |  |  |  |
-| `supplementalGroups` | `integer[]` |  |  |  |  |
-
-
-
-## <a name="cf1e9b8734bafafb2bed2f380e1d58c26b9000faea599573002fb34b51b15941"></a>postgres.auth
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `database` | `string` |  |  |  |  |
-| `password` | `string` |  |  |  |  |
-| `postgresPassword` | `string` |  |  |  |  |
-| `username` | `string` |  |  |  |  |
-
-
-
-## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.readinessProbe
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `enabled` | `boolean` |  |  |  |  |
-| `failureThreshold` | `integer` |  |  |  |  |
-| `initialDelaySeconds` | `integer` |  |  |  |  |
-| `periodSeconds` | `integer` |  |  |  |  |
-| `successThreshold` | `integer` |  |  |  |  |
-| `timeoutSeconds` | `integer` |  |  |  |  |
-
-
-
-## <a name="df162de5f4e8b01560a3f997cd8f6f24efbec775a04fb8133d276ac6c02c14eb"></a>postgres.image
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `pullPolicy` | `string` |  |  |  |  |
-| `registry` | `string` |  |  |  |  |
-| `repository` | `string` |  |  |  |  |
-| `tag` | `string` |  |  |  |  |
-
-
-
-## <a name="7ca6179c6bc9a79dd310c921290e932791d6a13d7bcc221fb85efcbf3e369bae"></a>postgres.storage
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `accessModes` | `string[]` |  |  |  |  |
-| `annotations` | `object` |  |  |  |  |
-| `className` | `unknown` |  |  |  |  |
-| `keepPvc` | `boolean` |  |  |  |  |
-| `labels` | `object` |  |  |  |  |
-| `requestedSize` | `string` |  |  |  |  |
-| `volumeName` | `string` |  |  |  |  |
-
-
-
-## <a name="1e83abfeea4699b49fc661613d500238a433ecfa9c3dbaccc3c0705d761ceddb"></a>postgres.serviceAccount
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `annotations` | `object` |  |  |  |  |
-| `create` | `boolean` |  |  |  |  |
-| `name` | `string` |  |  |  |  |
-
-
-
-## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.startupProbe
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `enabled` | `boolean` |  |  |  |  |
-| `failureThreshold` | `integer` |  |  |  |  |
-| `initialDelaySeconds` | `integer` |  |  |  |  |
-| `periodSeconds` | `integer` |  |  |  |  |
-| `successThreshold` | `integer` |  |  |  |  |
-| `timeoutSeconds` | `integer` |  |  |  |  |
-
-
-
-## <a name="77906215c85bb25ff4a09c6e9eff933cfdc642a3e216b32cc27398d3871f5cd1"></a>postgres.securityContext
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `allowPrivilegeEscalation` | `boolean` |  |  |  |  |
-| `capabilities.drop` | `string[]` |  |  |  |  |
-| `privileged` | `boolean` |  |  |  |  |
-| `readOnlyRootFilesystem` | `boolean` |  |  |  |  |
-| `runAsGroup` | `integer` |  |  |  |  |
-| `runAsNonRoot` | `boolean` |  |  |  |  |
-| `runAsUser` | `integer` |  |  |  |  |
-
-
-
 ## <a name="58a6554a3336c2a88493003cdda6e2d6649146fe170659498af8a6aef17ab0d9"></a>postgres.service
 
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
@@ -263,9 +146,22 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 
 
-## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.livenessProbe
+## <a name="df162de5f4e8b01560a3f997cd8f6f24efbec775a04fb8133d276ac6c02c14eb"></a>postgres.image
 
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `pullPolicy` | `string` |  |  |  |  |
+| `registry` | `string` |  |  |  |  |
+| `repository` | `string` |  |  |  |  |
+| `tag` | `string` |  |  |  |  |
+
+
+
+## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.startupProbe
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
@@ -278,9 +174,146 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 
 
+## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.readinessProbe
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `enabled` | `boolean` |  |  |  |  |
+| `failureThreshold` | `integer` |  |  |  |  |
+| `initialDelaySeconds` | `integer` |  |  |  |  |
+| `periodSeconds` | `integer` |  |  |  |  |
+| `successThreshold` | `integer` |  |  |  |  |
+| `timeoutSeconds` | `integer` |  |  |  |  |
+
+
+
+## <a name="af2a21e0c49f7b5f19356c5c16782524e731e3791ccc5f46a59d2542a0a5fa34"></a>postgres.podSecurityContext
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `fsGroup` | `integer` |  |  |  |  |
+| `supplementalGroups` | `integer[]` |  |  |  |  |
+
+
+
+## <a name="65d930d1ae28735fdefc0d8cdb21f975cb24cddc38b5caf4072b5e8a639efd02"></a>postgres.livenessProbe
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `enabled` | `boolean` |  |  |  |  |
+| `failureThreshold` | `integer` |  |  |  |  |
+| `initialDelaySeconds` | `integer` |  |  |  |  |
+| `periodSeconds` | `integer` |  |  |  |  |
+| `successThreshold` | `integer` |  |  |  |  |
+| `timeoutSeconds` | `integer` |  |  |  |  |
+
+
+
+## <a name="7ca6179c6bc9a79dd310c921290e932791d6a13d7bcc221fb85efcbf3e369bae"></a>postgres.storage
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `accessModes` | `string[]` |  |  |  |  |
+| `annotations` | `object` |  |  |  |  |
+| `className` | `unknown` |  |  |  |  |
+| `keepPvc` | `boolean` |  |  |  |  |
+| `labels` | `object` |  |  |  |  |
+| `requestedSize` | `string` |  |  |  |  |
+| `volumeName` | `string` |  |  |  |  |
+
+
+
+## <a name="cf1e9b8734bafafb2bed2f380e1d58c26b9000faea599573002fb34b51b15941"></a>postgres.auth
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `database` | `string` |  |  |  |  |
+| `password` | `string` |  |  |  |  |
+| `postgresPassword` | `string` |  |  |  |  |
+| `username` | `string` |  |  |  |  |
+
+
+
+## <a name="1e83abfeea4699b49fc661613d500238a433ecfa9c3dbaccc3c0705d761ceddb"></a>postgres.serviceAccount
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `annotations` | `object` |  |  |  |  |
+| `create` | `boolean` |  |  |  |  |
+| `name` | `string` |  |  |  |  |
+
+
+
+## <a name="77906215c85bb25ff4a09c6e9eff933cfdc642a3e216b32cc27398d3871f5cd1"></a>postgres.securityContext
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `allowPrivilegeEscalation` | `boolean` |  |  |  |  |
+| `capabilities.drop` | `string[]` |  |  |  |  |
+| `privileged` | `boolean` |  |  |  |  |
+| `readOnlyRootFilesystem` | `boolean` |  |  |  |  |
+| `runAsGroup` | `integer` |  |  |  |  |
+| `runAsNonRoot` | `boolean` |  |  |  |  |
+| `runAsUser` | `integer` |  |  |  |  |
+
+
+
+## <a name="6070ce30f50c4fe33fbf225abba029f0ee0f5a54353e050cae5311eef14a66b9"></a>scheduler.resources
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `limits.cpu` | `string` | CPU limit |  |  |  |
+| `limits.memory` | `string` | Memory limit |  |  |  |
+| `requests.cpu` | `string` | CPU request |  |  |  |
+| `requests.memory` | `string` | Memory request |  |  |  |
+
+
+
+## <a name="8866942597328b528486c94b56a01b1642bd6ec870bb319085cdcab95febbda9"></a>prometheus.auth
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `password` | `string` | Basic auth password |  |  |  |
+| `token` | `string` | Bearer token |  |  |  |
+| `username` | `string` | Basic auth username |  |  |  |
+
+
+
+## <a name="863fed7e0545f61d05589aac4db751a72f0dd45dc19ffcf8a3e14a3286071646"></a>prometheus.authFromSecret
+
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
+
+| Key | Type | Description | Default | Examples | Extra |
+|-----|------|-------------|---------|----------|-------|
+| `enabled` | `boolean` | Enable reading auth from secret |  |  |  |
+| `existingSecret` | `string` | Secret name |  |  |  |
+| `passwordKey` | `string` | Key for password |  |  |  |
+| `tokenKey` | `string` | Key for token |  |  |  |
+| `usernameKey` | `string` | Key for username |  |  |  |
+
+
+
 ## <a name="fe749e2e13f17c144f1bb9bcc34c633e88ae87ea56a01f596046539e7bb679a2"></a>enrichers.mappers
 
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
@@ -291,7 +324,7 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 ## <a name="7e23563bda966e1a64beb0aefc307dee43538b8c60cab9a6e136029579407e3b"></a>alerting.route
 
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
@@ -304,7 +337,7 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 ## <a name="c5886cd4d1a770ae982d23dd96b17821e133011cd1e9eeab72bd50773987c1f9"></a>Alert receivers
 
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
@@ -314,47 +347,14 @@ Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">exampl
 
 
 
-## <a name="6070ce30f50c4fe33fbf225abba029f0ee0f5a54353e050cae5311eef14a66b9"></a>scheduler.resources
+## <a name="0b9d1b3ee17bbb3cb8519d7169bc1511a9ec0296b00de5edd27884bb56b83fc9"></a>Jiralert configuration file contents
 
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `limits.cpu` | `string` | CPU limit |  |  |  |
-| `limits.memory` | `string` | Memory limit |  |  |  |
-| `requests.cpu` | `string` | CPU request |  |  |  |
-| `requests.memory` | `string` | Memory request |  |  |  |
-
-
-
-## <a name="16073839309359a9ec90b729c1fb56d8b2f9458c566406abecb7ad995e51b637"></a>controller.collector
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
+Referenced by Schema ID: <a href="#./examples/helmchart/values.schema.json">./examples/helmchart/values.schema.json</a>
 
 | Key | Type | Description | Default | Examples | Extra |
 |-----|------|-------------|---------|----------|-------|
-| `queueSize` | `integer` | Collector queue size |  |  |  |
-
-
-
-## <a name="401d33198791f650ad476ed559af6c56b90aef91959490a41c9da98e92a4d2be"></a>controller.publisher
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `queueSize` | `integer` | Publisher queue size |  |  |  |
-
-
-
-## <a name="90f9f0a1ce92c2403fe644f6334a8a302e64f536db3e90df1ffbb3f1a2574781"></a>controller.resources
-
-Referenced by Schema ID: <a href="#examples/helmchart/values.schema.json">examples/helmchart/values.schema.json</a>
-
-| Key | Type | Description | Default | Examples | Extra |
-|-----|------|-------------|---------|----------|-------|
-| `limits.cpu` | `string` | CPU limit |  |  |  |
-| `limits.memory` | `string` | Memory limit |  |  |  |
-| `requests.cpu` | `string` | CPU request |  |  |  |
-| `requests.memory` | `string` | Memory request |  |  |  |
+| `defaults` | `object` | Global default settings |  |  |  |
+| `receivers[].name` | `string` |  |  |  |  |
+| `receivers[].project` | `string` |  |  |  |  |
+| `template` | `string` | Template file path |  |  |  |
 
