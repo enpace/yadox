@@ -14,12 +14,11 @@ var (
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
-	Use:   "jsondoc",
-	Short: "jsondoc is a starter CLI using Cobra and Viper",
-	Long: `jsondoc is an empty Go project scaffold.
+	Use:   "yadox",
+	Short: "yadox is a CLI tool for generating documentation from JSON schemas",
+	Long: `yadox is a CLI tool for generating documentation from JSON schemas
 
-It demonstrates integrating Cobra (for CLI commands) and Viper (for configuration).
-You can extend this by adding subcommands under the cmd/ directory.`,
+It supports custom templates.`,
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
@@ -37,8 +36,7 @@ func init() {
 	// Persistent flags, global for the application.
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default: config.yaml if exists)")
 
-	// Example of local flag (only for root command)
-	rootCmd.Flags().BoolP("toggle", "t", false, "Example toggle flag")
+	rootCmd.PersistentFlags().BoolP("verbose", "v", false, "Enable verbose logging")
 	commands := rootCmd.Commands()
 	var versionCmd *cobra.Command
 	var generateCmd *cobra.Command

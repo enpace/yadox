@@ -7,21 +7,30 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/rs/zerolog"
 	jsonschema "github.com/swaggest/jsonschema-go"
 )
 
 type Schema struct {
 	InputFile string
 	Schema    *jsonschema.Schema
+	Logger    *zerolog.Logger
 }
 
 func NewSchema(inputFile string) *Schema {
+	output := zerolog.ConsoleWriter{
+		Out:          os.Stderr,
+		PartsExclude: []string{"time"},
+	}
+	logger := zerolog.New(output).With().Str("component", "schema").Logger()
 	return &Schema{
 		InputFile: inputFile,
+		Logger:    &logger,
 	}
 }
 
 func (s *Schema) Load() error {
+	s.Logger.Info().Str("file", s.InputFile).Msg("Loading schema")
 	data, err := os.ReadFile(s.InputFile)
 	if err != nil {
 		return err
@@ -34,6 +43,7 @@ func (s *Schema) Load() error {
 		return err
 	}
 	s.Schema = &schema
+	s.Logger.Info().Msg("Schema loaded successfully")
 	return nil
 }
 
@@ -56,7 +66,7 @@ func (s *Schema) ResolveRefs(schema *jsonschema.Schema, parentSchema *jsonschema
 	if schema.Properties != nil {
 		for key, prop := range schema.Properties {
 			if prop.TypeObject != nil {
-				fmt.Printf("Loading refs for key: %s\n", key)
+				s.Logger.Debug().Str("key", key).Msg("Loading refs for property")
 				if err := s.LoadRefs(prop.TypeObject, schema); err != nil {
 					return err
 				}
@@ -80,10 +90,10 @@ func (s *Schema) LoadRefs(schema *jsonschema.Schema, parentSchema *jsonschema.Sc
 			}
 			found := false
 			for key, def := range parentSchema.Definitions {
-				fmt.Printf("Checking definition: %s, %v\n", key, def)
+				s.Logger.Debug().Str("key", key).Interface("def", def).Msg("Checking definition")
 				if "#/definitions/"+key == refPath {
 					*schema = *def.TypeObject
-					fmt.Printf("Resolved internal ref %s to definition %s\n", refPath, key)
+					s.Logger.Debug().Str("ref", refPath).Str("definition", key).Msg("Resolved internal ref")
 					found = true
 					break
 				}
@@ -93,7 +103,7 @@ func (s *Schema) LoadRefs(schema *jsonschema.Schema, parentSchema *jsonschema.Sc
 			}
 		} else {
 			path := fmt.Sprintf("%s/%s", filepath.Dir(*parentSchema.ID), refPath)
-			fmt.Printf("Loading ref: %s\n", path)
+			s.Logger.Debug().Str("path", path).Msg("Loading external ref")
 			data, err := os.ReadFile(path)
 			if err != nil {
 				return err
@@ -103,7 +113,7 @@ func (s *Schema) LoadRefs(schema *jsonschema.Schema, parentSchema *jsonschema.Sc
 			}
 			schema.ID = &path
 		}
-		fmt.Printf("Loaded ref schema: %v\n", schema)
+		s.Logger.Debug().Interface("schema", schema).Msg("Loaded ref schema")
 	}
 	if err := s.ResolveRefs(schema, parentSchema); err != nil {
 		return err
