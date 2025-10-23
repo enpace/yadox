@@ -8,6 +8,7 @@ import (
 	"strings"
 	"text/template"
 
+	"github.com/rs/zerolog"
 	jsonschema "github.com/swaggest/jsonschema-go"
 )
 
@@ -41,17 +42,26 @@ type DocSchema struct {
 	Schema  *Schema
 	Entries []*DocSchemaRootEntry
 	Depth   int
+	Logger  *zerolog.Logger
 }
 
 func NewDocSchema(schema *Schema, depth int) *DocSchema {
+	output := zerolog.ConsoleWriter{
+		Out:          os.Stderr,
+		PartsExclude: []string{"time"},
+	}
+	logger := zerolog.New(output).With().Str("component", "docschema").Logger()
+
 	return &DocSchema{
 		Schema:  schema,
 		Entries: []*DocSchemaRootEntry{},
 		Depth:   depth,
+		Logger:  &logger,
 	}
 }
 
 func (ds *DocSchema) Generate() error {
+	ds.Logger.Info().Msg("Generating documentation schema")
 	title := "unknown"
 	if ds.Schema.Schema.Title != nil {
 		title = *ds.Schema.Schema.Title
@@ -63,6 +73,7 @@ func (ds *DocSchema) Generate() error {
 	}
 	ds.Entries = append(ds.Entries, &rootEntry)
 	ds.processProperty("", &jsonschema.SchemaOrBool{TypeObject: ds.Schema.Schema}, "", nil, &rootEntry)
+	ds.Logger.Info().Msg("Documentation schema generated successfully")
 	return nil
 }
 
@@ -88,7 +99,7 @@ func openOutputFile(output string, overwrite bool) (*os.File, error) {
 }
 
 func (ds *DocSchema) Render(templateFile string, output string, overwrite bool) error {
-	// Load template file
+	ds.Logger.Info().Str("output", output).Str("template", templateFile).Msg("Rendering documentation")
 	tmpl, err := LoadTemplate(templateFile)
 	if err != nil {
 		return err
@@ -109,6 +120,7 @@ func (ds *DocSchema) Render(templateFile string, output string, overwrite bool) 
 	if err != nil {
 		return err
 	}
+	ds.Logger.Info().Msg("Documentation rendered successfully")
 	return nil
 }
 
@@ -170,7 +182,10 @@ func (ds *DocSchema) getEntry(key string, schema *jsonschema.SchemaOrBool, path 
 			anyOf = append(anyOf, fmt.Sprintf("%v", *anyOfSchema.TypeObject.Const))
 		}
 	}
-	fmt.Printf("Processing property: %s - %s\n", path, propType)
+	ds.Logger.Debug().
+		Str("path", path).
+		Str("propType", propType).
+		Msg("Processing property")
 	description := ""
 	if schema.TypeObject.Description != nil {
 		description = *schema.TypeObject.Description
@@ -236,11 +251,17 @@ func (ds *DocSchema) processProperty(
 			path = fmt.Sprintf("%s[]", path)
 			if schema.TypeObject.Items != nil {
 				items := schema.TypeObject.Items
-				fmt.Printf("Processing array items for path: %s, items: %v\n", path, items)
+				ds.Logger.Debug().
+					Str("path", path).
+					Interface("items", items).
+					Msg("Processing array items")
 				if items.SchemaOrBool != nil && items.SchemaOrBool.TypeObject != nil {
 					properties = schema.TypeObject.Items.SchemaOrBool.TypeObject.Properties
 					if len(properties) > 0 {
-						fmt.Printf("Found array item properties for path: %s, properties: %v\n", path, properties)
+						ds.Logger.Debug().
+							Str("path", path).
+							Interface("properties", properties).
+							Msg("Found array item properties")
 						hasProperties = true
 					}
 				}

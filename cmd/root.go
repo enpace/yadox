@@ -36,8 +36,7 @@ func init() {
 	// Persistent flags, global for the application.
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default: config.yaml if exists)")
 
-	// Example of local flag (only for root command)
-	rootCmd.Flags().BoolP("toggle", "t", false, "Example toggle flag")
+	rootCmd.PersistentFlags().BoolP("verbose", "v", false, "Enable verbose logging")
 	commands := rootCmd.Commands()
 	var versionCmd *cobra.Command
 	var generateCmd *cobra.Command

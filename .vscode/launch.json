@@ -16,7 +16,8 @@
                 "README.md", 
                 "--overwrite", 
                 "--schemas", 
-                "./examples/helmchart/values.schema.json"
+                "./examples/helmchart/values.schema.json",
+                "--verbose"
             ]
         }
     ]
