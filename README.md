@@ -56,4 +56,4 @@ This project is in an early stage, there are some things on the roadmap:
 
 This project is under patronage of
 
-[![Support](docs/whitepaper/media/enpace-small.png)](https://enpace.ch)
+[![Support](./media/enpace-small.png)](https://enpace.ch)
