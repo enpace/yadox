@@ -4,7 +4,7 @@ YaDox generates markdown documentation suitable for README.md from JSON schema f
 
 If you have a schema for your YAML, you can use it to automatically document it, e.g. using CICD.
 
-[![Support](./media/console-movie.svg)]
+[Support](./media/console-movie.svg)]
 
 Features:
 
