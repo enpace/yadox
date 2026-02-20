@@ -39,7 +39,7 @@ func (s *Schema) Load() error {
 	if err := json.Unmarshal(data, &schema); err != nil {
 		return err
 	}
-	if err := s.ResolveRefs(&schema, nil); err != nil {
+	if err := s.ResolveRefs(&schema, nil, &schema); err != nil {
 		return err
 	}
 	s.Schema = &schema
@@ -47,7 +47,7 @@ func (s *Schema) Load() error {
 	return nil
 }
 
-func (s *Schema) ResolveRefs(schema *jsonschema.Schema, parentSchema *jsonschema.Schema) error {
+func (s *Schema) ResolveRefs(schema *jsonschema.Schema, parentSchema *jsonschema.Schema, rootSchema *jsonschema.Schema) error {
 	if schema.ID == nil {
 		if parentSchema == nil {
 			schema.ID = &s.InputFile
@@ -67,29 +67,31 @@ func (s *Schema) ResolveRefs(schema *jsonschema.Schema, parentSchema *jsonschema
 		for key, prop := range schema.Properties {
 			if prop.TypeObject != nil {
 				s.Logger.Debug().Str("key", key).Msg("Loading refs for property")
-				if err := s.LoadRefs(prop.TypeObject, schema); err != nil {
+				if err := s.LoadRefs(prop.TypeObject, schema, rootSchema); err != nil {
 					return err
 				}
 			}
 		}
 	}
 	if schema.Items != nil {
-		if err := s.LoadRefs(schema.Items.SchemaOrBool.TypeObject, parentSchema); err != nil {
+		if err := s.LoadRefs(schema.Items.SchemaOrBool.TypeObject, parentSchema, rootSchema); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (s *Schema) LoadRefs(schema *jsonschema.Schema, parentSchema *jsonschema.Schema) error {
+func (s *Schema) LoadRefs(schema *jsonschema.Schema, parentSchema *jsonschema.Schema, rootSchema *jsonschema.Schema) error {
 	if schema.Ref != nil {
 		refPath := *schema.Ref
 		if refPath[0] == '#' {
 			if parentSchema == nil {
 				return fmt.Errorf("cannot resolve internal ref %s without parent schema", refPath)
 			}
+			parentRefPath := *parentSchema.ID
+			s.Logger.Debug().Str("ref", refPath).Str("parentRef", parentRefPath).Msg("Resolving internal ref")
 			found := false
-			for key, def := range parentSchema.Definitions {
+			for key, def := range rootSchema.Definitions {
 				s.Logger.Debug().Str("key", key).Interface("def", def).Msg("Checking definition")
 				if "#/definitions/"+key == refPath {
 					*schema = *def.TypeObject
@@ -115,7 +117,7 @@ func (s *Schema) LoadRefs(schema *jsonschema.Schema, parentSchema *jsonschema.Sc
 		}
 		s.Logger.Debug().Interface("schema", schema).Msg("Loaded ref schema")
 	}
-	if err := s.ResolveRefs(schema, parentSchema); err != nil {
+	if err := s.ResolveRefs(schema, parentSchema, rootSchema); err != nil {
 		return err
 	}
 	return nil

@@ -3,6 +3,8 @@
   "title": "Pharos Helm Chart Values",
   "type": "object",
   "definitions": {
+    "ingress1": {
+    },
     "ingress": {
       "type": "object",
       "description": "Ingress configuration",
@@ -10,6 +12,9 @@
         "enabled": {
           "type": "boolean",
           "description": "Enable ingress"
+        },
+        "ingress1": {
+          "$ref": "#/definitions/ingress1"
         },
         "host": {
           "type": "string",
